@@ -1,0 +1,24 @@
+# .htaccess
+RewriteEngine On
+
+# Redirect to public folder
+RewriteCond %{REQUEST_URI} !^/ip_patent_system/public/
+RewriteRule ^(.*)$ /ip_patent_system/public/$1 [L]
+
+# Security headers
+Header set X-Content-Type-Options "nosniff"
+Header set X-Frame-Options "DENY"
+Header set X-XSS-Protection "1; mode=block"
+
+# Disable directory browsing
+Options -Indexes
+
+# Protect sensitive directories
+RedirectMatch 403 /config/.*$
+RedirectMatch 403 /core/.*$
+RedirectMatch 403 /models/.*$
+RedirectMatch 403 /controllers/.*$
+
+# Force HTTPS (uncomment in production)
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
